@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>marslab — 把重复的事交给脚本</title>
+<meta name="description" content="mars 的个人实验室：自动化、Agent 与开源工具的折腾记录。">
+<style>
+  :root{--bg:#0b0e14;--panel:#121826;--line:#232c42;--text:#e8ecf4;--muted:#93a0b8;--accent:#ff7a59;--accent2:#7dd3fc}
+  *{box-sizing:border-box} body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#1d2a4a 0,transparent 60%),var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+  main{max-width:880px;margin:0 auto;padding:64px 24px 80px}
+  .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--accent2);font-size:13px;letter-spacing:.08em}
+  h1{font-size:clamp(40px,8vw,72px);margin:18px 0 6px;line-height:1.1} h1 .dot{color:var(--accent)}
+  .sub{color:var(--muted);font-size:18px;max-width:620px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:44px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card h2{font-size:17px;margin:0 0 8px} .card p{color:var(--muted);margin:0;font-size:15px}
+  .card .k{color:var(--accent);font-size:13px;letter-spacing:.1em}
+  a.btn{display:inline-block;margin-top:36px;background:var(--accent);color:#14100e;font-weight:600;text-decoration:none;padding:12px 26px;border-radius:999px}
+  footer{margin-top:64px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">MARS LAB · 个人实验室</span>
+  <h1>marslab<span class="dot">.</span></h1>
+  <p class="sub">把重复的事交给脚本，把判断留给自己。这里记录我折腾自动化、AI Agent 和开源工具的过程——能自动的绝不手动，能验证的绝不靠猜。</p>
+
+  <section class="grid">
+    <article class="card"><div class="k">AUTOMATION</div><h2>日常自动化</h2><p>签到、提醒、监控、推送——每天都要做的事，写成脚本让它自己跑，失败了要能被看见。</p></article>
+    <article class="card"><div class="k">AGENTS</div><h2>Agent 工作流</h2><p>给编程 Agent 配提示词、技能和护栏：先计划、再动手、留证据，而不是一股脑 vibe。</p></article>
+    <article class="card"><div class="k">OPEN SOURCE</div><h2>开源观察</h2><p>每天扫一遍 GitHub 热榜，挑真正值得装进工具箱的项目，star 和 fork 之前先审一遍。</p></article>
+  </section>
+
+  <a class="btn" href="https://github.com/Mars626">去 GitHub 看看 →</a>
+
+  <footer><span>© <span id="y"></span> marslab.cv</span><span id="clock"></span></footer>
+</main>
+<script>
+  const y=document.getElementById('y'),c=document.getElementById('clock');
+  const tick=()=>{const d=new Date();y.textContent=d.getFullYear();c.textContent=d.toLocaleString('zh-CN',{hour12:false});};
+  tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
